@@ -26,7 +26,7 @@
 <!-- UPDATE_LOG_START -->
 ## 📰 更新日志
 
-- **[2026-12-22]** 新增 5 篇基准论文（🌍 退化与真实世界 +3，📄 复杂文档 +4，✍️ 脚本、历史与手写 +3）和 1 项竞赛。
+- **[2026-12-22]** 新增 5 篇基准论文（🌍 退化与真实世界 +3，📄 复杂文档 +4，✍️ 脚本、历史与手写 +3）和 1 项竞赛。 同步更新 AdvSpot 数据规模及 ArmorOCR 论文和模型链接。
 - **[2026-12-21]** 新增 45 篇论文（🌍 退化与真实世界 +15，📄 复杂文档 +31，✍️ 脚本、历史与手写 +20，🧪 人为构造与对抗 +2）。
 - **[2026-09-21]** 新增 98 篇论文（🌍 退化与真实世界 +12，📄 复杂文档 +70，✍️ 脚本、历史与手写 +29，🧪 人为构造与对抗 +6）。
 - **[2026-09-16]** 新增 10 篇论文（🌍 退化与真实世界 +2，📄 复杂文档 +8，✍️ 脚本、历史与手写 +5，🧪 人为构造与对抗 +1），新增 14 项竞赛。
@@ -267,7 +267,7 @@
 | Benchmark | 论文 | Venue & Year | 亮点 | 标签 | 下载 |
 |---|---|---|---|---|---|
 | DecoyBench | [DecoyBench](https://arxiv.org/abs/2609.31403v1) | DocInsights 2026 | 同一张图用清晰轮廓和柔和阴影叠印两段不同的文字。DecoyBench 在两种分辨率下分别核对每层转写，检验模型是否漏读其中一层。 | `recognition`, `hidden/adversarial`, `synthetic-hard` | [GitHub](https://github.com/yesdopepe/DecoyBench#dataset) · [GitHub](https://github.com/yesdopepe/DecoyBench) |
-| AdvSpot | [ArmorOCR](https://arxiv.org/abs/2608.20122v1) | arXiv 2026 | MLLM 对人类可读的对抗视觉文本仍易出错。作者提出首个 region 级对抗 OCR 基准 AdvSpot(390 图、5 类 13 细类),并给出 ArmorOCR 两阶段训练(特权观察自蒸馏 + 任务奖励 GRPO),在对抗与通用 OCR 上均有提升或保持。 | `recognition`, `localization`, `hidden/adversarial` | [HuggingFace](https://huggingface.co/datasets/inclusionAI/advspot-public) |
+| AdvSpot | [ArmorOCR](https://arxiv.org/abs/2608.20122v2) | ICLR 2027 | AdvSpot 包含 383 张图像和 389 组带区域标注的问答对，覆盖 5 大类、13 种对抗文字类型。评测指标包括回答准确率、平均定位 IoU 和 Joint@0.5（回答正确且定位 IoU ≥ 0.5 的样本占比）。 | `recognition`, `localization`, `hidden/adversarial` | [HuggingFace](https://huggingface.co/datasets/inclusionAI/advspot-public) |
 | SemVink / HC-Bench | [SemVink](https://arxiv.org/abs/2506.02803) | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1381/) | SemVink 通过调整输入尺度帮助 VLM 读出错觉图像中的隐藏文字。HC-Bench 的文字子集可单独评测识别效果。 | `hidden/adversarial`, `synthetic-hard`, `recognition` | [HuggingFace](https://huggingface.co/datasets/JohnnyZeppelin/HC-Bench) |
 | AdvOCR | [VACoT: Rethinking Visual Data Augmentation with VLMs](https://arxiv.org/abs/2512.02361) | arXiv 2025 | 对抗 OCR benchmark，配合推理时视觉增强方法。 | `recognition`, `hidden/adversarial`, `synthetic-hard` | [HuggingFace](https://huggingface.co/datasets/SincereX/AdvOCR) |
 | SupGRPO / ATS | [SupGRPO](https://arxiv.org/abs/2609.07081v1) | arXiv 2026 | 坐标词元匹配监督与强化学习联合训练艺术字定位和识别。ATS 单独评测文字框与原文。 | `recognition`, `localization`, `scene-text` | [GitHub](https://github.com/Psycho-9/SupGRPO) |
@@ -416,7 +416,7 @@
 | 方法/系统 | 论文 | Venue & Year | 亮点 | 标签 | 代码 |
 |---|---|---|---|---|---|
 | SupGRPO / ATS | [SupGRPO](https://arxiv.org/abs/2609.07081v1) | arXiv 2026 | 坐标词元匹配监督与强化学习联合训练艺术字定位和识别。ATS 单独评测文字框与原文。 | `recognition`, `localization`, `scene-text` | [GitHub](https://github.com/Psycho-9/SupGRPO) |
-| ArmorOCR | [ArmorOCR](https://arxiv.org/abs/2608.20122v1) | arXiv 2026 | MLLM 对人类可读的对抗视觉文本仍易出错。作者提出首个 region 级对抗 OCR 基准 AdvSpot(390 图、5 类 13 细类),并给出 ArmorOCR 两阶段训练(特权观察自蒸馏 + 任务奖励 GRPO),在对抗与通用 OCR 上均有提升或保持。 | `recognition`, `localization`, `hidden/adversarial` | [GitHub](https://github.com/ant-research/ArmorOCR) |
+| ArmorOCR | [ArmorOCR](https://arxiv.org/abs/2608.20122v2) | ICLR 2027 | ArmorOCR 基于 Qwen3-VL-8B-Instruct，先利用变换后的图像进行自蒸馏，再用任务相关奖励进行 GRPO 训练。推理时仅需对原图做一次前向计算。AdvSpot 上的 Joint@0.5 从基座模型的 24.7% 提升至 46.0%。 | `recognition`, `localization`, `hidden/adversarial` | [GitHub](https://github.com/ant-research/ArmorOCR) · [HuggingFace](https://huggingface.co/inclusionAI/ArmorOCR) · [GGUF (Q8_0, Q4_K_M)](https://huggingface.co/inclusionAI/ArmorOCR-GGUF) |
 | SemVink / HC-Bench | [SemVink](https://arxiv.org/abs/2506.02803) | [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1381/) | SemVink 通过调整输入尺度帮助 VLM 读出错觉图像中的隐藏文字。HC-Bench 的文字子集可单独评测识别效果。 | `hidden/adversarial`, `synthetic-hard`, `recognition` | [GitHub](https://github.com/johnnyZeppelin/vlm-semvink) |
 | VACoT | [VACoT: Rethinking Visual Data Augmentation with VLMs](https://arxiv.org/abs/2512.02361) | arXiv 2025 | 推理时 VLM 视觉增强方法，包含 crop、denoise、enhance 和工具选择，用于困难感知和对抗 OCR。 | `hidden/adversarial`, `synthetic-hard`, `recognition` | N/A |
 
